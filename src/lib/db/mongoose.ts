@@ -1,17 +1,14 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI!;
-
-if (!MONGODB_URI) {
-  throw new Error("Please define the MONGODB_URI environment variable in .env.local");
-}
+// NOTE: MONGODB_URI is only required at runtime when DB features are enabled.
+// Do NOT throw at module load time — it breaks Vercel build for API routes
+// that import this file even when DB is not used in Phase 1.
 
 interface MongooseCache {
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
 }
 
-// Extend globalThis to cache connection in development
 declare global {
   // eslint-disable-next-line no-var
   var mongooseCache: MongooseCache | undefined;
@@ -21,6 +18,12 @@ const cached: MongooseCache = global.mongooseCache ?? { conn: null, promise: nul
 global.mongooseCache = cached;
 
 export async function connectDB(): Promise<typeof mongoose> {
+  const MONGODB_URI = process.env.MONGODB_URI;
+
+  if (!MONGODB_URI) {
+    throw new Error("MONGODB_URI is not defined. Add it to your environment variables.");
+  }
+
   if (cached.conn) return cached.conn;
 
   if (!cached.promise) {
