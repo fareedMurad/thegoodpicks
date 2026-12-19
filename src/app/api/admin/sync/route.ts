@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 /**
  * Feed synchronization endpoint.
  * Protected by CRON_SECRET for automated scheduling.

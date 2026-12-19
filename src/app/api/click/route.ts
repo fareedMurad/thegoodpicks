@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 /**
  * Affiliate click tracking endpoint.
  * Records the click event then redirects to the affiliate URL.

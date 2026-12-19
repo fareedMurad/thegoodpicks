@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 /**
  * Conversion webhook endpoint.
  * Called by affiliate networks to report commission events.
