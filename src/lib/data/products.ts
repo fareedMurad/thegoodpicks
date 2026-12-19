@@ -1,0 +1,34 @@
+import { IProduct } from "@/types";
+type DI = Pick<IProduct,"_id"|"title"|"description"|"images"|"brand"|"category"|"price"|"originalPrice"|"discountPercent"|"productUrl"|"affiliateUrl"|"isFeatured">;
+const mk = (o: DI): IProduct => ({ externalId:o._id!, sourceNetwork:"manual", merchantId:"amazon", merchantName:"Amazon", currency:"USD", availability:"in_stock", rewardsEligible:false, rewardPercent:0, feedUpdatedAt:new Date(), status:"active", ...o });
+
+export const PRODUCTS: IProduct[] = [
+  mk({_id:"p1",isFeatured:true,brand:"Apple",category:"electronics",price:189.99,originalPrice:249.00,discountPercent:24,title:"Apple AirPods Pro 2nd Gen - Active Noise Cancellation",description:"Active Noise Cancellation, Transparency mode, Personalized Spatial Audio.",images:["https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B0BDHWDR12",affiliateUrl:"https://www.amazon.com/dp/B0BDHWDR12"}),
+  mk({_id:"p2",isFeatured:true,brand:"Fitbit",category:"sports",price:99.95,originalPrice:159.95,discountPercent:38,title:"Fitbit Charge 6 Fitness Tracker with Built-in GPS",description:"Heart rate, sleep and stress tracking. Built-in GPS, 7-day battery.",images:["https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B0CCY8YN9P",affiliateUrl:"https://www.amazon.com/dp/B0CCY8YN9P"}),
+  mk({_id:"p3",isFeatured:false,brand:"Anker",category:"electronics",price:49.99,originalPrice:79.99,discountPercent:38,title:"Anker Soundcore Bluetooth Speaker - Waterproof",description:"360-degree surround sound, 20-hour playtime, IPX7 waterproof rating.",images:["https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B09X5NLWH2",affiliateUrl:"https://www.amazon.com/dp/B09X5NLWH2"}),
+  mk({_id:"p4",isFeatured:true,brand:"NOUHAUS",category:"furniture",price:279.99,originalPrice:429.99,discountPercent:35,title:"Ergonomic Mesh Office Chair with Lumbar Support",description:"Adjustable lumbar support, breathable mesh back, armrests for all-day comfort.",images:["https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B07CWMGXRD",affiliateUrl:"https://www.amazon.com/dp/B07CWMGXRD"}),
+  mk({_id:"p5",isFeatured:false,brand:"Ninja",category:"kitchen",price:99.99,originalPrice:149.99,discountPercent:33,title:"Ninja Air Fryer Pro 5.5QT - 11-in-1 Functions",description:"Air fry, roast, bake, dehydrate and more. 85% less fat. Dishwasher-safe.",images:["https://images.unsplash.com/photo-1648839929736-a1e22a4b0462?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B09GRWQGCP",affiliateUrl:"https://www.amazon.com/dp/B09GRWQGCP"}),
+  mk({_id:"p6",isFeatured:true,brand:"Samsung",category:"electronics",price:897.99,originalPrice:1299.99,discountPercent:31,title:"Samsung 65in 4K QLED Smart TV",description:"Quantum HDR, 100% Color Volume, built-in Alexa and Google Assistant.",images:["https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B0BVXFJNLV",affiliateUrl:"https://www.amazon.com/dp/B0BVXFJNLV"}),
+  mk({_id:"p7",isFeatured:true,brand:"Dyson",category:"home-garden",price:649.99,originalPrice:849.99,discountPercent:24,title:"Dyson V15 Detect Cordless Vacuum",description:"Laser reveals microscopic dust, auto-optimizes suction, up to 60 min run time.",images:["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B09MGZFXLQ",affiliateUrl:"https://www.amazon.com/dp/B09MGZFXLQ"}),
+  mk({_id:"p8",isFeatured:true,brand:"Apple",category:"computers",price:349.00,originalPrice:449.00,discountPercent:22,title:"Apple iPad 10th Gen 10.9in Wi-Fi 64GB",description:"All-day battery, 12MP camera, USB-C and Apple Pencil support.",images:["https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B0BJLXMVNV",affiliateUrl:"https://www.amazon.com/dp/B0BJLXMVNV"}),
+  mk({_id:"p9",isFeatured:false,brand:"Levis",category:"fashion",price:39.99,originalPrice:69.50,discountPercent:42,title:"Levis Mens 501 Original Fit Jeans",description:"The original jeans. Straight fit, button fly, sits at the waist.",images:["https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B0773LFGFG",affiliateUrl:"https://www.amazon.com/dp/B0773LFGFG"}),
+  mk({_id:"p10",isFeatured:false,brand:"Nike",category:"shoes",price:99.97,originalPrice:160.00,discountPercent:38,title:"Nike Air Max 270 Mens Running Shoes",description:"Max Air unit in the heel for all-day comfort. Lightweight mesh upper.",images:["https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B07D68BF7T",affiliateUrl:"https://www.amazon.com/dp/B07D68BF7T"}),
+  mk({_id:"p11",isFeatured:false,brand:"Amazon",category:"books",price:109.99,originalPrice:139.99,discountPercent:21,title:"Kindle Paperwhite 16GB Waterproof",description:"Adjustable warm light, glare-free display, weeks of battery, waterproof.",images:["https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B09TMF6742",affiliateUrl:"https://www.amazon.com/dp/B09TMF6742"}),
+  mk({_id:"p12",isFeatured:false,brand:"CeraVe",category:"beauty",price:16.08,originalPrice:22.00,discountPercent:27,title:"CeraVe Moisturizing Cream 19oz",description:"3 essential ceramides, hyaluronic acid. Fragrance-free, non-comedogenic.",images:["https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=80"],productUrl:"https://www.amazon.com/dp/B00TTD9BRC",affiliateUrl:"https://www.amazon.com/dp/B00TTD9BRC"}),
+];
+
+export const getAllProducts        = ()                     => PRODUCTS;
+export const getFeaturedProducts   = (n = 8)                => PRODUCTS.filter((p) => p.isFeatured).slice(0, n);
+export const getTrendingProducts   = (n = 8)                => [...PRODUCTS].filter((p) => (p.discountPercent ?? 0) >= 20).sort((a, b) => (b.discountPercent ?? 0) - (a.discountPercent ?? 0)).slice(0, n);
+export const getRecentProducts     = (n = 8)                => PRODUCTS.slice(0, n);
+export const getProductsByCategory = (slug: string, n = 48) => PRODUCTS.filter((p) => p.category === slug).slice(0, n);
+export const getProductById        = (id: string)           => PRODUCTS.find((p) => p._id === id);
+export const getRelatedProducts    = (p: IProduct, n = 4)   => PRODUCTS.filter((x) => x.category === p.category && x._id !== p._id).slice(0, n);
+export const searchProducts        = (q: string, n = 24)    => {
+  const lq = q.toLowerCase();
+  return PRODUCTS.filter((p) =>
+    p.title.toLowerCase().includes(lq) ||
+    p.brand.toLowerCase().includes(lq) ||
+    p.description.toLowerCase().includes(lq)
+  ).slice(0, n);
+};

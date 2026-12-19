@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <!-- Checkmark badge icon -->
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#16a34a"/>
+  <path d="M14 24 L20 30 L34 18" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- TheGoodPicks wordmark -->
+  <!-- "The" in lighter weight -->
+  <text x="56" y="20" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#6b7280" letter-spacing="0.5">The</text>
+
+  <!-- "Good" in bold green -->
+  <text x="56" y="38" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#16a34a" letter-spacing="-0.3">Good</text>
+
+  <!-- "Picks" in bold dark -->
+  <text x="103" y="38" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#111827" letter-spacing="-0.3">Picks</text>
+</svg>

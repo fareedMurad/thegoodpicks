@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <!-- Checkmark badge icon — white outline version -->
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="white" fill-opacity="0.2"/>
+  <rect x="2" y="2" width="44" height="44" rx="12" stroke="white" stroke-width="1.5"/>
+  <path d="M14 24 L20 30 L34 18" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- "The" -->
+  <text x="56" y="20" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="rgba(255,255,255,0.7)" letter-spacing="0.5">The</text>
+
+  <!-- "Good" -->
+  <text x="56" y="38" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#86efac" letter-spacing="-0.3">Good</text>
+
+  <!-- "Picks" -->
+  <text x="103" y="38" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="white" letter-spacing="-0.3">Picks</text>
+</svg>
