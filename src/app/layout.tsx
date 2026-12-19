@@ -58,6 +58,7 @@ export const metadata: Metadata = {
     "msapplication-TileColor": "#16a34a",
     "msapplication-TileImage": "/mstile-150x150.png",
     "msapplication-config": "/browserconfig.xml",
+    "monetag": "3097225d0704f890011a5ed98c7fd1f6",
   },
   robots: {
     index: true,
