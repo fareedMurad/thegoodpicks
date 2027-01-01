@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import { getProductById, getRelatedProducts, getAllProducts } from "@/lib/data/products";
 import { ExternalLink, ArrowLeft } from "lucide-react";
+import ProductGallery from "@/components/products/ProductGallery";
 
 interface Props { params: { id: string } }
 
@@ -22,8 +23,6 @@ export default function ProductPage({ params }: Props) {
 
   const related = getRelatedProducts(product, 4);
 
-  const image = product.images?.[0] ?? "https://via.placeholder.com/600x600?text=No+Image";
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <Link href={`/category/${product.category}`} className="inline-flex items-center gap-1 text-sm text-brand-600 hover:underline mb-6">
@@ -31,14 +30,7 @@ export default function ProductPage({ params }: Props) {
       </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        <div className="relative aspect-square bg-gray-50 rounded-2xl overflow-hidden border border-gray-100">
-          <Image src={image} alt={product.title} fill className="object-contain p-6" unoptimized />
-          {product.discountPercent && product.discountPercent > 0 && (
-            <span className="absolute top-4 left-4 bg-red-500 text-white font-bold text-sm px-3 py-1.5 rounded-lg">
-              -{product.discountPercent}% OFF
-            </span>
-          )}
-        </div>
+        <ProductGallery images={product.images ?? []} title={product.title} discountPercent={product.discountPercent} />
 
         <div className="flex flex-col">
           <p className="text-sm text-gray-500 mb-2">{product.merchantName} · {product.brand}</p>
