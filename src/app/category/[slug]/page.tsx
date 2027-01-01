@@ -13,9 +13,13 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props) {
   const cat = getCategoryBySlug(params.slug);
   if (!cat) return { title: "Category Not Found" };
+  const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thegoodpicks.com";
+  const desc = `Shop the best ${cat.name} deals and discounts at TheGoodPicks. Genuine prices, multiple styles, fast shipping from trusted stores.`;
   return {
-    title: `${cat.name} Deals & Discounts`,
-    description: `Shop the best ${cat.name} deals and discounts at TheGoodPicks.`,
+    title: `${cat.name} — Deals & Discounts | TheGoodPicks`,
+    description: desc,
+    openGraph: { title: `${cat.name} Deals`, description: desc, url: `${BASE}/category/${params.slug}` },
+    alternates: { canonical: `${BASE}/category/${params.slug}` },
   };
 }
 

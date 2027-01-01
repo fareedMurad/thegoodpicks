@@ -1,22 +1,20 @@
+// Categories derived from actual product catalog — not generic templates
 import { ICategory } from "@/types";
 
 export const CATEGORIES: ICategory[] = [
-  { slug: "electronics",  name: "Electronics",            icon: "⚡", isActive: true, sortOrder: 1 },
-  { slug: "computers",    name: "Computers & Accessories", icon: "💻", isActive: true, sortOrder: 2 },
-  { slug: "mobile",       name: "Mobile Accessories",     icon: "📱", isActive: true, sortOrder: 3 },
-  { slug: "home-garden",  name: "Home & Garden",          icon: "🏡", isActive: true, sortOrder: 4 },
-  { slug: "kitchen",      name: "Kitchen",                icon: "🍳", isActive: true, sortOrder: 5 },
-  { slug: "furniture",    name: "Furniture",              icon: "🛋️", isActive: true, sortOrder: 6 },
-  { slug: "fashion",      name: "Fashion",                icon: "👗", isActive: true, sortOrder: 7 },
-  { slug: "shoes",        name: "Shoes",                  icon: "👟", isActive: true, sortOrder: 8 },
-  { slug: "beauty",       name: "Beauty & Care",          icon: "💄", isActive: true, sortOrder: 9 },
-  { slug: "health",       name: "Health & Lifestyle",     icon: "❤️", isActive: true, sortOrder: 10 },
-  { slug: "sports",       name: "Sports & Fitness",       icon: "🏋️", isActive: true, sortOrder: 11 },
-  { slug: "toys",         name: "Toys & Games",           icon: "🎮", isActive: true, sortOrder: 12 },
-  { slug: "baby",         name: "Baby Products",          icon: "👶", isActive: true, sortOrder: 13 },
-  { slug: "automotive",   name: "Automotive",             icon: "🚗", isActive: true, sortOrder: 14 },
-  { slug: "books",        name: "Books & Subscriptions",  icon: "📚", isActive: true, sortOrder: 15 },
-  { slug: "gadgets",      name: "Gadgets",                icon: "🔧", isActive: true, sortOrder: 16 },
+  { slug: "coffee-tables",        name: "Coffee Tables",               icon: "☕", isActive: true, sortOrder: 1 },
+  { slug: "console-tables",       name: "Console & Entryway Tables",   icon: "🪞", isActive: true, sortOrder: 2 },
+  { slug: "nightstands",          name: "Nightstands & Bedside Tables",icon: "🛏️", isActive: true, sortOrder: 3 },
+  { slug: "storage-cabinets",     name: "Storage Cabinets",            icon: "🚪", isActive: true, sortOrder: 4 },
+  { slug: "sideboards",           name: "Sideboards & Buffets",        icon: "🗄️", isActive: true, sortOrder: 5 },
+  { slug: "bookcases",            name: "Bookcases & Bookshelves",     icon: "📚", isActive: true, sortOrder: 6 },
+  { slug: "vanity-tables",        name: "Vanity Tables",               icon: "💄", isActive: true, sortOrder: 7 },
+  { slug: "tv-stands",            name: "TV Stands & Media Consoles",  icon: "📺", isActive: true, sortOrder: 8 },
+  { slug: "side-tables",          name: "Side & End Tables",           icon: "🪑", isActive: true, sortOrder: 9 },
+  { slug: "desks",                name: "Desks & Home Office",         icon: "💻", isActive: true, sortOrder: 10 },
+  { slug: "dressers",             name: "Dressers & Chests",           icon: "🪟", isActive: true, sortOrder: 11 },
+  { slug: "record-player-stands", name: "Record Player Stands",        icon: "🎵", isActive: true, sortOrder: 12 },
+  { slug: "kids-furniture",       name: "Kids' Furniture",             icon: "🧸", isActive: true, sortOrder: 13 },
 ];
 
 export function getAllCategories() { return CATEGORIES; }

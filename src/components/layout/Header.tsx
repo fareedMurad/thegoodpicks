@@ -6,12 +6,12 @@ import { Search, Menu, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const NAV_LINKS = [
-  { label: "🔥 Deals", href: "/deals" },
-  { label: "Electronics", href: "/category/electronics" },
-  { label: "Home", href: "/category/home-garden" },
-  { label: "Fashion", href: "/category/fashion" },
-  { label: "Beauty", href: "/category/beauty" },
-  { label: "Sports", href: "/category/sports" },
+  { label: "🔥 All Deals", href: "/deals" },
+  { label: "☕ Coffee Tables", href: "/category/coffee-tables" },
+  { label: "🪞 Console Tables", href: "/category/console-tables" },
+  { label: "🛏️ Nightstands", href: "/category/nightstands" },
+  { label: "📚 Bookcases", href: "/category/bookcases" },
+  { label: "💄 Vanity Tables", href: "/category/vanity-tables" },
 ];
 
 export default function Header() {
@@ -57,6 +57,9 @@ export default function Header() {
                 {l.label}
               </Link>
             ))}
+            <Link href="/products" className="px-3 py-2 text-sm font-semibold text-brand-600 hover:text-brand-700 rounded-lg hover:bg-brand-50 transition-colors">
+              All Products →
+            </Link>
           </nav>
 
           <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden ml-auto p-2 rounded-lg hover:bg-gray-100">

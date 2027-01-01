@@ -14,7 +14,20 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props) {
   const p = getProductById(params.id);
   if (!p) return { title: "Product Not Found" };
-  return { title: p.title, description: p.description?.slice(0, 160) };
+  const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thegoodpicks.com";
+  const desc = p.description?.slice(0, 160) ?? p.title;
+  return {
+    title: `${p.title} | TheGoodPicks`,
+    description: desc,
+    openGraph: {
+      title: p.title,
+      description: desc,
+      images: p.images?.[0] ? [{ url: p.images[0] }] : [],
+      url: `${BASE}/product/${p._id}`,
+      type: "website",
+    },
+    alternates: { canonical: `${BASE}/product/${p._id}` },
+  };
 }
 
 export default function ProductPage({ params }: Props) {
@@ -23,10 +36,30 @@ export default function ProductPage({ params }: Props) {
 
   const related = getRelatedProducts(product, 4);
 
+  const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.thegoodpicks.com";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    image: product.images ?? [],
+    brand: { "@type": "Brand", name: product.brand },
+    offers: {
+      "@type": "Offer",
+      price: product.price,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: `${BASE}/product/${product._id}`,
+      ...(product.originalPrice ? { priceValidUntil: new Date(Date.now() + 30*24*60*60*1000).toISOString().split("T")[0] } : {}),
+    },
+  };
+
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <Link href={`/category/${product.category}`} className="inline-flex items-center gap-1 text-sm text-brand-600 hover:underline mb-6">
-        <ArrowLeft className="w-4 h-4" /> Back to {product.category}
+        <ArrowLeft className="w-4 h-4" /> Back to {product.category.replace(/-/g, " ")}
       </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
@@ -81,5 +114,6 @@ export default function ProductPage({ params }: Props) {
         </section>
       )}
     </div>
+    </>
   );
 }

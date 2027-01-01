@@ -27,13 +27,15 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-3">Shop</h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/deals" className="hover:text-white transition-colors">Today&apos;s Deals</Link></li>
-              <li><Link href="/category/electronics" className="hover:text-white transition-colors">Electronics</Link></li>
-              <li><Link href="/category/home-garden" className="hover:text-white transition-colors">Home &amp; Garden</Link></li>
-              <li><Link href="/category/fashion" className="hover:text-white transition-colors">Fashion</Link></li>
-              <li><Link href="/category/beauty" className="hover:text-white transition-colors">Beauty</Link></li>
-              <li><Link href="/category/sports" className="hover:text-white transition-colors">Sports &amp; Fitness</Link></li>
-              <li><Link href="/search" className="hover:text-white transition-colors">All Categories</Link></li>
+              <li><Link href="/deals" className="hover:text-white transition-colors">🔥 All Deals</Link></li>
+              <li><Link href="/products" className="hover:text-white transition-colors">All Products</Link></li>
+              <li><Link href="/category/coffee-tables" className="hover:text-white transition-colors">Coffee Tables</Link></li>
+              <li><Link href="/category/console-tables" className="hover:text-white transition-colors">Console Tables</Link></li>
+              <li><Link href="/category/nightstands" className="hover:text-white transition-colors">Nightstands</Link></li>
+              <li><Link href="/category/sideboards" className="hover:text-white transition-colors">Sideboards & Buffets</Link></li>
+              <li><Link href="/category/storage-cabinets" className="hover:text-white transition-colors">Storage Cabinets</Link></li>
+              <li><Link href="/category/bookcases" className="hover:text-white transition-colors">Bookcases</Link></li>
+              <li><Link href="/category/vanity-tables" className="hover:text-white transition-colors">Vanity Tables</Link></li>
             </ul>
           </div>
 
