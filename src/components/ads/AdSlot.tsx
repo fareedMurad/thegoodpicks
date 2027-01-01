@@ -37,17 +37,8 @@ const ADS_ENABLED = false;
 export default function AdSlot({ placement, className = "" }: Props) {
   const config = PLACEMENT_CONFIG[placement];
 
-  // Placeholder shown until ad network is integrated and approved
-  if (!ADS_ENABLED) {
-    return (
-      <div
-        className={`flex items-center justify-center bg-gray-100 border border-dashed border-gray-300 rounded-lg text-gray-400 text-xs ${className}`}
-        style={{ minHeight: Math.min(config.height, 90) }}
-      >
-        Ad slot — {config.label} [Pending network approval]
-      </div>
-    );
-  }
+  // Return nothing until ad network is approved and ADS_ENABLED = true
+  if (!ADS_ENABLED) return null;
 
   // Google AdSense example (replace with your publisher ID when approved):
   // return (
