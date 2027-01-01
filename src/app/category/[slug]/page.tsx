@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { getProductsByCategory } from "@/lib/data/products";
 import { getCategoryBySlug, getAllCategories } from "@/lib/data/categories";
 import ProductGrid from "@/components/products/ProductGrid";
-import AdSlot from "@/components/ads/AdSlot";
 
 interface Props { params: { slug: string } }
 
@@ -40,9 +39,7 @@ export default function CategoryPage({ params }: Props) {
           {products.length} products found
         </p>
       </div>
-      <AdSlot placement="header-banner" className="mb-6 w-full" />
       <ProductGrid products={products} emptyMessage={`No ${cat.name} products yet — check back soon!`} />
-      <div className="mt-8 flex justify-center"><AdSlot placement="in-content" /></div>
     </div>
   );
 }

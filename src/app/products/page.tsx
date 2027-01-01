@@ -1,7 +1,6 @@
 import { getAllProducts } from "@/lib/data/products";
 import { getAllCategories } from "@/lib/data/categories";
 import ProductGrid from "@/components/products/ProductGrid";
-import AdSlot from "@/components/ads/AdSlot";
 import Link from "next/link";
 
 export const metadata = {
@@ -20,7 +19,6 @@ export default function AllProductsPage() {
         <p className="text-gray-500">{all.length} handpicked furniture deals — updated from our partner stores</p>
       </div>
 
-      <AdSlot placement="header-banner" className="mb-6 w-full" />
 
       {/* Category filter pills */}
       <div className="flex gap-2 flex-wrap mb-6">

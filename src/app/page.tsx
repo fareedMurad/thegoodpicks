@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getFeaturedProducts, getTrendingProducts, getRecentProducts } from "@/lib/data/products";
 import { getAllCategories } from "@/lib/data/categories";
 import ProductGrid from "@/components/products/ProductGrid";
-import AdSlot from "@/components/ads/AdSlot";
 import NewsletterForm from "@/components/ui/NewsletterForm";
 import { ArrowRight } from "lucide-react";
 
@@ -31,7 +30,6 @@ export default function HomePage() {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-        <AdSlot placement="header-banner" className="w-full" />
       </div>
 
       {/* Categories */}
@@ -62,7 +60,6 @@ export default function HomePage() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 flex justify-center">
-        <AdSlot placement="in-content" />
       </div>
 
       {trending.length > 0 && (
